@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error | SHEAT Placement Portal')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container section">
+    <section class="card" style="max-width: 640px; margin: 0 auto; text-align: center;">
+        <span class="eyebrow" style="color: var(--color-primary);"
+              th:text="${status}">Error</span>
+        <h1>Something went wrong</h1>
+        <p class="alert alert-error" role="alert" th:text="${message}">
+            An unexpected error occurred. Please try again.
+        </p>
+        <a class="btn btn-primary" th:href="@{/}">Go back</a>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

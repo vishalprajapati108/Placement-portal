@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Eligible Jobs | SHEAT Placements')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container section">
+    <div class="section-heading">
+        <h1>Eligible jobs</h1>
+        <p>Explore current openings that match your CGPA eligibility.</p>
+    </div>
+    <div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="card-grid" th:if="${!jobs.isEmpty()}">
+        <article class="card" th:each="job : ${jobs}">
+            <h2 th:text="${job.title}">Software Engineer</h2>
+            <p><strong th:text="${job.company.name}">Company</strong></p>
+            <p>Package: <span th:text="${job.packageLpa != null ? job.packageLpa + ' LPA' : 'Not specified'}"></span></p>
+            <p>Last date: <time th:if="${job.lastDate != null}" th:text="${job.lastDate}"></time>
+                <span th:unless="${job.lastDate != null}">Not specified</span></p>
+            <div class="form-group">
+                <label th:for="|skill-match-${job.id}|">Skill match</label>
+                <progress th:id="|skill-match-${job.id}|" max="100"
+                          th:value="${skillMatches[job.id]}">0%</progress>
+                <span th:text="|${skillMatches[job.id]}%|">0%</span>
+            </div>
+            <div class="hero-actions" style="justify-content: flex-start; margin-top: 16px;">
+                <a class="btn btn-secondary" th:href="@{/student/jobs/{id}(id=${job.id})}">View details</a>
+                <form th:action="@{/student/jobs/{id}/apply(id=${job.id})}" method="post">
+                    <button class="btn btn-primary" type="submit">Apply</button>
+                </form>
+            </div>
+        </article>
+    </div>
+    <div class="card" th:if="${jobs.isEmpty()}">
+        <p>No eligible openings are available right now.</p>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

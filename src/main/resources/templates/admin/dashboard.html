@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Dashboard | SHEAT Placements')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container section">
+    <div class="section-heading">
+        <h1>Admin dashboard</h1>
+        <p>Placement activity and platform overview.</p>
+    </div>
+
+    <section class="stats-grid" aria-label="Placement statistics">
+        <article class="stat-card">
+            <span class="stat-value" th:text="${stats.totalStudents}">0</span>
+            <span class="stat-label">Students</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-value" th:text="${stats.totalCompanies}">0</span>
+            <span class="stat-label">Companies</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-value" th:text="${stats.totalJobs}">0</span>
+            <span class="stat-label">Job postings</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-value" th:text="${stats.placedStudents}">0</span>
+            <span class="stat-label">Placed students</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-value" th:text="|${stats.highestPackage} LPA|">0 LPA</span>
+            <span class="stat-label">Highest selected package</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-value" th:text="|${#numbers.formatDecimal(stats.averagePackage, 1, 2)} LPA|">0.00 LPA</span>
+            <span class="stat-label">Average selected package</span>
+        </article>
+    </section>
+
+    <section class="section">
+        <div class="card-grid">
+            <article class="card">
+                <h2>Selected students by company</h2>
+                <canvas id="companyPlacementsChart" aria-label="Bar chart showing placements by company"></canvas>
+            </article>
+            <article class="card">
+                <h2>Applications by status</h2>
+                <canvas id="applicationStatusChart" aria-label="Pie chart showing applications by status"></canvas>
+            </article>
+        </div>
+    </section>
+
+    <div class="hero-actions" style="justify-content: flex-start;">
+        <a class="btn btn-secondary" th:href="@{/admin/companies}">Manage companies</a>
+        <a class="btn btn-secondary" th:href="@{/admin/students}">Manage students</a>
+        <a class="btn btn-secondary" th:href="@{/admin/placements}">View placements</a>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script th:inline="javascript">
+    const companyLabels = /*[[${companyLabels}]]*/ [];
+    const companyCounts = /*[[${companyCounts}]]*/ [];
+    const statusLabels = /*[[${statusLabels}]]*/ [];
+    const statusCounts = /*[[${statusCounts}]]*/ [];
+
+    new Chart(document.getElementById("companyPlacementsChart"), {
+        type: "bar",
+        data: {
+            labels: companyLabels,
+            datasets: [{
+                label: "Selected applications",
+                data: companyCounts,
+                backgroundColor: "#1769d2",
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+    });
+
+    new Chart(document.getElementById("applicationStatusChart"), {
+        type: "pie",
+        data: {
+            labels: statusLabels,
+            datasets: [{
+                data: statusCounts,
+                backgroundColor: ["#64748b", "#1769d2", "#f59e0b", "#16a34a", "#dc2626"]
+            }]
+        },
+        options: { responsive: true }
+    });
+</script>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

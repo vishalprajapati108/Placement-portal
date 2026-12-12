@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register | SHEAT Placement Portal')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container section">
+    <section class="card" style="max-width: 620px; margin: 0 auto;">
+        <h1>Create your account</h1>
+        <p>Register as a student or a company to get started.</p>
+
+        <form class="form" th:action="@{/register}" th:object="${registerRequest}" method="post">
+            <div class="form-group">
+                <label for="name">Full name</label>
+                <input id="name" type="text" th:field="*{name}" autocomplete="name" required>
+                <p class="alert alert-error" th:if="${#fields.hasErrors('name')}"
+                   th:errors="*{name}"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="email" th:field="*{email}" autocomplete="email" required>
+                <p class="alert alert-error" th:if="${#fields.hasErrors('email')}"
+                   th:errors="*{email}"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Account type</label>
+                <select id="role" th:field="*{role}" required>
+                    <option value="">Choose account type</option>
+                    <option value="STUDENT">Student</option>
+                    <option value="COMPANY">Company</option>
+                </select>
+                <p class="alert alert-error" th:if="${#fields.hasErrors('role')}"
+                   th:errors="*{role}"></p>
+                <p class="alert alert-error" th:if="${#fields.hasErrors('allowedRole')}"
+                   th:errors="*{allowedRole}"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="companyName">Company name <span>(required for company accounts)</span></label>
+                <input id="companyName" type="text" th:field="*{companyName}" autocomplete="organization">
+                <p class="alert alert-error" th:if="${#fields.hasErrors('companyNameProvided')}"
+                   th:errors="*{companyNameProvided}"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" th:field="*{password}"
+                       autocomplete="new-password" minlength="6" required>
+                <p class="alert alert-error" th:if="${#fields.hasErrors('password')}"
+                   th:errors="*{password}"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm password</label>
+                <input id="confirmPassword" type="password" th:field="*{confirmPassword}"
+                       autocomplete="new-password" required>
+                <p class="alert alert-error" th:if="${#fields.hasErrors('confirmPassword')}"
+                   th:errors="*{confirmPassword}"></p>
+                <p class="alert alert-error" th:if="${#fields.hasErrors('passwordConfirmed')}"
+                   th:errors="*{passwordConfirmed}"></p>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Register</button>
+        </form>
+
+        <p>Already registered? <a th:href="@{/login}">Login</a></p>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

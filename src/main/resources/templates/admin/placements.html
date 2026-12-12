@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Placements | SHEAT Placements')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container section">
+    <div class="section-heading">
+        <h1>Placements</h1>
+        <p>Students selected for placement opportunities.</p>
+    </div>
+    <div class="hero-actions" style="justify-content: flex-start; margin-bottom: 20px;">
+        <a class="btn btn-primary" th:href="@{/admin/reports/placed.pdf}">Download PDF</a>
+        <a class="btn btn-secondary" th:href="@{/admin/reports/placed.xlsx}">Download Excel</a>
+    </div>
+
+    <div class="table-wrap" th:if="${!placedStudents.isEmpty()}">
+        <table>
+            <thead>
+            <tr>
+                <th scope="col">Student</th>
+                <th scope="col">Enrollment</th>
+                <th scope="col">Branch</th>
+                <th scope="col">Company</th>
+                <th scope="col">Job title</th>
+                <th scope="col">Package (LPA)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="placement : ${placedStudents}">
+                <td th:text="${placement.studentName}">Student name</td>
+                <td th:text="${placement.enrollmentNo}">Enrollment</td>
+                <td th:text="${placement.branch}">Branch</td>
+                <td th:text="${placement.companyName}">Company</td>
+                <td th:text="${placement.jobTitle}">Job title</td>
+                <td th:text="${placement.packageLpa}">0.0</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="card" th:if="${placedStudents.isEmpty()}">
+        <p>No students have been selected for placement yet.</p>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

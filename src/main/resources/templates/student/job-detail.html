@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Job Details | SHEAT Placements')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container section">
+    <div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <article class="card">
+        <p><a th:href="@{/student/jobs}">Back to jobs</a></p>
+        <h1 th:text="${job.title}">Job title</h1>
+        <h2 th:text="${job.company.name}">Company</h2>
+        <p><strong>Package:</strong>
+            <span th:text="${job.packageLpa != null ? job.packageLpa + ' LPA' : 'Not specified'}"></span>
+        </p>
+        <p><strong>Minimum CGPA:</strong>
+            <span th:text="${job.minCgpa != null ? job.minCgpa : 'No minimum'}"></span>
+        </p>
+        <p><strong>Required skills:</strong>
+            <span th:text="${job.requiredSkills != null ? job.requiredSkills : 'Not specified'}"></span>
+        </p>
+        <p><strong>Last date:</strong>
+            <time th:if="${job.lastDate != null}" th:text="${job.lastDate}"></time>
+            <span th:unless="${job.lastDate != null}">Not specified</span>
+        </p>
+        <p><strong>Your skill match:</strong> <span th:text="|${skillMatch}%|">0%</span></p>
+        <h3>Job description</h3>
+        <p th:text="${job.description != null ? job.description : 'No description provided.'}"></p>
+        <form th:action="@{/student/jobs/{id}/apply(id=${job.id})}" method="post">
+            <button class="btn btn-primary" type="submit">Apply for this job</button>
+        </form>
+    </article>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

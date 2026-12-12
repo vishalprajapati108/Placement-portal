@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Home | SHEAT Placement Portal')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">Your career starts here</span>
+            <h1>SHEAT College Placement Portal</h1>
+            <p>Connect talented students with great opportunities and make every next step count.</p>
+            <div class="hero-actions" sec:authorize="isAnonymous()">
+                <a class="btn btn-primary" th:href="@{/login}">Login</a>
+                <a class="btn btn-secondary" th:href="@{/register}">Register</a>
+            </div>
+            <div class="hero-actions" sec:authorize="isAuthenticated()">
+                <a class="btn btn-primary" th:href="@{/}">Go to your portal</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section container" aria-labelledby="features-title">
+        <div class="section-heading">
+            <h2 id="features-title">A better path to your future</h2>
+            <p>Everything you need to make campus recruitment clear, connected, and accessible.</p>
+        </div>
+        <div class="card-grid">
+            <article class="card feature-card">
+                <div class="feature-icon" aria-hidden="true">01</div>
+                <h3>Discover opportunities</h3>
+                <p>Explore relevant openings from approved employers and find roles that fit your goals.</p>
+            </article>
+            <article class="card feature-card">
+                <div class="feature-icon" aria-hidden="true">02</div>
+                <h3>Manage applications</h3>
+                <p>Keep your profile ready and follow each application as it moves through the process.</p>
+            </article>
+            <article class="card feature-card">
+                <div class="feature-icon" aria-hidden="true">03</div>
+                <h3>Connect with employers</h3>
+                <p>Help students and companies coordinate interviews and take the next step with confidence.</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

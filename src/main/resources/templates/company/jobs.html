@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Jobs | SHEAT Placements')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container section">
+    <div class="section-heading">
+        <h1>My job postings</h1>
+        <p>Manage your openings and review applicants.</p>
+    </div>
+    <div class="alert alert-warning" role="status" th:if="${!approved}">
+        Waiting for TPO approval. You cannot post jobs until your company is approved.
+    </div>
+    <div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <p th:if="${approved}">
+        <a class="btn btn-primary" th:href="@{/company/jobs/new}">Post a job</a>
+    </p>
+
+    <div class="card-grid" th:if="${!jobs.isEmpty()}">
+        <article class="card" th:each="job : ${jobs}">
+            <h2 th:text="${job.title}">Job title</h2>
+            <p>Package: <span th:text="${job.packageLpa}">0</span> LPA</p>
+            <p>Last date: <time th:text="${job.lastDate}">Date</time></p>
+            <div class="hero-actions" style="justify-content: flex-start; margin-top: 16px;">
+                <a class="btn btn-secondary"
+                   th:href="@{/company/jobs/{id}/applicants(id=${job.id})}">Applicants</a>
+                <a class="btn btn-secondary" th:href="@{/company/jobs/{id}/edit(id=${job.id})}">Edit</a>
+                <form th:action="@{/company/jobs/{id}/delete(id=${job.id})}" method="post">
+                    <button class="btn btn-secondary" type="submit"
+                            data-confirm="Delete this job and its applications?">Delete</button>
+                </form>
+            </div>
+        </article>
+    </div>
+    <div class="card" th:if="${jobs.isEmpty()}">
+        <p>You have not posted any jobs yet.</p>
+        <a class="btn btn-primary" th:if="${approved}" th:href="@{/company/jobs/new}">Post your first job</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

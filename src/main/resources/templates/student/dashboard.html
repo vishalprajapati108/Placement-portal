@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Student Dashboard | SHEAT Placements')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container section">
+    <div class="section-heading">
+        <h1>Student dashboard</h1>
+        <p>Welcome, <span th:text="${#authentication.name}">student@example.com</span>.</p>
+    </div>
+
+    <section class="stats-grid" aria-label="Application statistics">
+        <article class="stat-card">
+            <span class="stat-value" th:text="${totalApplied}">0</span>
+            <span class="stat-label">Total applications</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-value" th:text="${shortlisted}">0</span>
+            <span class="stat-label">Shortlisted</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-value" th:text="${selected}">0</span>
+            <span class="stat-label">Selected</span>
+        </article>
+    </section>
+
+    <div class="hero-actions" style="justify-content: flex-start; margin-top: 24px;">
+        <a class="btn btn-primary" th:href="@{/student/jobs}">Browse jobs</a>
+        <a class="btn btn-secondary" th:href="@{/student/applications}">My applications</a>
+        <a class="btn btn-secondary" th:href="@{/student/profile}">Update profile</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

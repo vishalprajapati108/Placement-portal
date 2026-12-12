@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Companies | SHEAT Placements')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container section">
+    <div class="section-heading">
+        <h1>Companies</h1>
+        <p>Review company accounts and manage TPO approval.</p>
+    </div>
+    <div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="table-wrap" th:if="${!companies.isEmpty()}">
+        <table>
+            <thead>
+            <tr>
+                <th scope="col">Company</th>
+                <th scope="col">Email</th>
+                <th scope="col">Website</th>
+                <th scope="col">Approval</th>
+                <th scope="col">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="company : ${companies}">
+                <td th:text="${company.name}">Company name</td>
+                <td th:text="${company.user.email}">company@example.com</td>
+                <td>
+                    <span th:if="${company.website != null}" th:text="${company.website}">Website</span>
+                    <span th:unless="${company.website != null}">—</span>
+                </td>
+                <td>
+                    <span class="badge badge-SELECTED" th:if="${company.approved}">Approved</span>
+                    <span class="badge badge-APPLIED" th:unless="${company.approved}">Pending</span>
+                </td>
+                <td>
+                    <div class="hero-actions" style="justify-content: flex-start;">
+                        <form th:if="${!company.approved}"
+                              th:action="@{/admin/companies/{id}/approve(id=${company.id})}" method="post">
+                            <button class="btn btn-primary" type="submit">Approve</button>
+                        </form>
+                        <form th:action="@{/admin/companies/{id}/reject(id=${company.id})}" method="post">
+                            <button class="btn btn-secondary" type="submit">Reject</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="card" th:if="${companies.isEmpty()}">
+        <p>No companies have registered yet.</p>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

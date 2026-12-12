@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Applications | SHEAT Placements')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container section">
+    <div class="section-heading">
+        <h1>My applications</h1>
+        <p>Track the status of your job applications.</p>
+    </div>
+    <div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="table-wrap" th:if="${!applications.isEmpty()}">
+        <table>
+            <thead>
+            <tr>
+                <th scope="col">Job</th>
+                <th scope="col">Company</th>
+                <th scope="col">Applied on</th>
+                <th scope="col">Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="application : ${applications}">
+                <td>
+                    <a th:href="@{/student/jobs/{id}(id=${application.job.id})}"
+                       th:text="${application.job.title}">Job title</a>
+                </td>
+                <td th:text="${application.job.company.name}">Company</td>
+                <td th:text="${application.appliedOn}">Date</td>
+                <td>
+                    <span th:class="|badge badge-${application.status}|"
+                          th:text="${application.status}">APPLIED</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="card" th:if="${applications.isEmpty()}">
+        <p>You have not applied to any jobs yet.</p>
+        <a class="btn btn-primary" th:href="@{/student/jobs}">Browse eligible jobs</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

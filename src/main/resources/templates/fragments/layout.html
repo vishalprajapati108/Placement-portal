@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">SHEAT College Placement Portal</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<header class="site-header" th:fragment="navbar">
+    <nav class="navbar" aria-label="Main navigation">
+        <a class="brand" th:href="@{/}">SHEAT <span>Placements</span></a>
+        <div class="nav-links">
+            <th:block sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/admin/dashboard}">Dashboard</a>
+                <a th:href="@{/admin/companies}">Companies</a>
+                <a th:href="@{/admin/students}">Students</a>
+                <a th:href="@{/admin/placements}">Placements</a>
+            </th:block>
+            <th:block sec:authorize="hasRole('COMPANY')">
+                <a th:href="@{/company/dashboard}">Dashboard</a>
+                <a th:href="@{/company/jobs}">My Jobs</a>
+                <a th:href="@{/company/profile}">Profile</a>
+            </th:block>
+            <th:block sec:authorize="hasRole('STUDENT')">
+                <a th:href="@{/student/dashboard}">Dashboard</a>
+                <a th:href="@{/student/profile}">Profile</a>
+                <a th:href="@{/student/jobs}">Jobs</a>
+                <a th:href="@{/student/applications}">My Applications</a>
+            </th:block>
+            <th:block sec:authorize="isAnonymous()">
+                <a th:href="@{/login}">Login</a>
+                <a th:href="@{/register}">Register</a>
+            </th:block>
+            <form class="nav-logout" sec:authorize="isAuthenticated()"
+                  th:action="@{/logout}" method="post">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </nav>
+</header>
+<footer class="site-footer" th:fragment="footer">
+    <p>&copy; <span th:text="${#temporals.format(#temporals.createNow(), 'yyyy')}">2026</span>
+        SHEAT College Placement Portal. All rights reserved.</p>
+</footer>
+</body>
+</html>

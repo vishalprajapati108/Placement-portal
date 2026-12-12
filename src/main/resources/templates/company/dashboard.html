@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Company Dashboard | SHEAT Placements')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container section">
+    <div class="section-heading">
+        <h1>Company dashboard</h1>
+        <p>Welcome to your company placement portal.</p>
+    </div>
+    <div class="alert alert-warning" role="status" th:if="${!approved}">
+        Waiting for TPO approval. You cannot post jobs until your company is approved.
+    </div>
+
+    <section class="stats-grid" aria-label="Company statistics">
+        <article class="stat-card">
+            <span class="stat-value" th:text="${jobCount}">0</span>
+            <span class="stat-label">Job postings</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-value" th:text="${applicantCount}">0</span>
+            <span class="stat-label">Applicants</span>
+        </article>
+        <article class="stat-card">
+            <span class="stat-value" th:text="${selectedCount}">0</span>
+            <span class="stat-label">Selected</span>
+        </article>
+    </section>
+
+    <div class="hero-actions" style="justify-content: flex-start; margin-top: 24px;">
+        <a class="btn btn-primary" th:if="${approved}" th:href="@{/company/jobs/new}">Post a job</a>
+        <a class="btn btn-secondary" th:href="@{/company/jobs}">My jobs</a>
+        <a class="btn btn-secondary" th:href="@{/company/profile}">Company profile</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

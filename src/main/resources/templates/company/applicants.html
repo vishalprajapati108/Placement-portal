@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Job Applicants | SHEAT Placements')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container section">
+    <div class="section-heading">
+        <h1>Applicants</h1>
+        <p th:text="|${job.title} — ${job.company.name}|">Job applicants</p>
+    </div>
+    <div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="table-wrap" th:if="${!applications.isEmpty()}">
+        <table>
+            <thead>
+            <tr>
+                <th scope="col">Student</th>
+                <th scope="col">Branch</th>
+                <th scope="col">CGPA</th>
+                <th scope="col">Skills</th>
+                <th scope="col">Resume</th>
+                <th scope="col">Status</th>
+                <th scope="col">Interview</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="application : ${applications}">
+                <td th:text="${application.student.name}">Student name</td>
+                <td th:text="${application.student.branch}">Branch</td>
+                <td th:text="${application.student.cgpa}">0.0</td>
+                <td th:text="${application.student.skills}">Skills</td>
+                <td>
+                    <a th:if="${application.student.resumePath != null}"
+                       th:href="@{/company/students/{studentId}/resume(studentId=${application.student.id})}">
+                        Download PDF
+                    </a>
+                    <span th:unless="${application.student.resumePath != null}">No resume</span>
+                </td>
+                <td>
+                    <form th:action="@{/company/applications/{id}/status(id=${application.id})}" method="post">
+                        <input type="hidden" name="jobId" th:value="${job.id}">
+                        <select name="status" aria-label="Application status">
+                            <option th:each="status : ${statuses}" th:value="${status}"
+                                    th:text="${status}" th:selected="${status == application.status}"></option>
+                        </select>
+                        <button class="btn btn-secondary" type="submit">Update</button>
+                    </form>
+                    <span th:class="|badge badge-${application.status}|"
+                          th:text="${application.status}">APPLIED</span>
+                </td>
+                <td>
+                    <form class="form"
+                          th:action="@{/company/applications/{id}/interview(id=${application.id})}"
+                          method="post">
+                        <input type="hidden" name="jobId" th:value="${job.id}">
+                        <input type="datetime-local" name="dateTime"
+                               aria-label="Interview date and time"
+                               th:value="${interviewDateTimes[application.id]}" required>
+                        <input type="text" name="mode" aria-label="Interview mode"
+                               placeholder="Online or in-person"
+                               th:value="${interviews[application.id] != null ? interviews[application.id].mode : ''}"
+                               required>
+                        <input type="url" name="link" aria-label="Interview link"
+                               placeholder="Meeting link (optional)"
+                               th:value="${interviews[application.id] != null ? interviews[application.id].link : ''}">
+                        <button class="btn btn-secondary" type="submit">Save interview</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="card" th:if="${applications.isEmpty()}">
+        <p>No students have applied for this job yet.</p>
+    </div>
+    <p><a class="btn btn-secondary" th:href="@{/company/jobs}">Back to jobs</a></p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

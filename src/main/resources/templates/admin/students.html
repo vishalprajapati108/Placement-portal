@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Students | SHEAT Placements')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container section">
+    <div class="section-heading">
+        <h1>Students</h1>
+        <p>Review student profiles and verification status.</p>
+    </div>
+    <div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="table-wrap" th:if="${!students.isEmpty()}">
+        <table>
+            <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Enrollment</th>
+                <th scope="col">Branch</th>
+                <th scope="col">CGPA</th>
+                <th scope="col">Verification</th>
+                <th scope="col">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="student : ${students}">
+                <td th:text="${student.name}">Student name</td>
+                <td th:text="${student.user.email}">student@example.com</td>
+                <td th:text="${student.enrollmentNo}">Enrollment</td>
+                <td th:text="${student.branch}">Branch</td>
+                <td th:text="${student.cgpa}">0.0</td>
+                <td>
+                    <span class="badge badge-SELECTED" th:if="${student.verified}">Verified</span>
+                    <span class="badge badge-APPLIED" th:unless="${student.verified}">Unverified</span>
+                </td>
+                <td>
+                    <form th:action="@{/admin/students/{id}/verify(id=${student.id})}" method="post">
+                        <button class="btn btn-secondary" type="submit"
+                                th:text="${student.verified} ? 'Unverify' : 'Verify'">Verify</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="card" th:if="${students.isEmpty()}">
+        <p>No students have registered yet.</p>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

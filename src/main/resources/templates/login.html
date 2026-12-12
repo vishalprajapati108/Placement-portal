@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Login | SHEAT Placement Portal')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container section">
+    <section class="card" style="max-width: 480px; margin: 0 auto;">
+        <h1>Sign in</h1>
+        <p>Access your SHEAT placement portal account.</p>
+
+        <div class="alert alert-error" role="alert" th:if="${param.error}">
+            The email or password was not recognized. Please try again.
+        </div>
+        <div class="alert alert-success" role="status" th:if="${param.logout}">
+            You have been logged out successfully.
+        </div>
+        <div class="alert alert-success" role="status" th:if="${param.registered}">
+            Registration complete. You can now sign in.
+        </div>
+
+        <form class="form" th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="username">Email</label>
+                <input id="username" name="username" type="email" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password"
+                       autocomplete="current-password" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Login</button>
+        </form>
+
+        <p>New to the portal? <a th:href="@{/register}">Create an account</a></p>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
